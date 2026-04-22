@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>บันทึกงาน Coupler 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d1117;--ink2:#161b22;--ink3:#21262d;
+  --steel:#30363d;--steel2:#484f58;--steel3:#6e7681;
+  --line:#21262d;--line2:#30363d;
+  --amber:#e6a817;--amber2:#f0c040;--amber3:#fdd87a;
+  --blue:#2f81f7;--blue2:#58a6ff;
+  --green:#3fb950;--red:#f85149;
+  --white:#f0f6fc;--white2:#c9d1d9;--white3:#8b949e;
+  --bg:#0d1117;--surface:#161b22;--surface2:#21262d;
+  --r6:6px;--r10:10px;--r14:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:14px}
+body{min-height:100vh;background:var(--bg);font-family:'Sarabun',sans-serif;color:var(--white2);
+  background-image:radial-gradient(ellipse at 20% 0%,rgba(47,129,247,.06) 0%,transparent 50%),
+    radial-gradient(ellipse at 80% 100%,rgba(230,168,23,.05) 0%,transparent 50%)}
+.shell{max-width:1080px;margin:0 auto;padding:24px 20px 60px}
+
+/* HEADER */
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--line2)}
+.hdr-brand{display:flex;align-items:center;gap:14px}
+.hdr-cog{width:44px;height:44px;border:1.5px solid var(--amber);border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(230,168,23,.08)}
+.hdr-cog svg{width:22px;height:22px;stroke:var(--amber);fill:none;stroke-width:1.8;stroke-linecap:round}
+.hdr-title{font-family:'Chakra Petch',sans-serif;font-size:20px;font-weight:700;color:var(--white);letter-spacing:-.02em;line-height:1}
+.hdr-sub{font-size:11px;color:var(--white3);margin-top:4px;font-family:'IBM Plex Mono',monospace;letter-spacing:.04em}
+.hdr-year{font-family:'Chakra Petch',sans-serif;font-size:28px;font-weight:700;
+  background:linear-gradient(135deg,var(--amber) 0%,var(--amber3) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.04em}
+
+/* STEPS */
+.steps{display:flex;align-items:center;gap:0;margin-bottom:28px;background:var(--surface);border:1px solid var(--line2);border-radius:var(--r14);padding:6px}
+.step{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;
+  border-radius:var(--r10);cursor:pointer;border:none;background:none;color:var(--white3);
+  font-family:'Sarabun',sans-serif;font-size:13px;font-weight:500;transition:all .2s}
+.step-num{width:24px;height:24px;border-radius:50%;background:var(--steel);color:var(--white3);
+  font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  font-family:'Chakra Petch',sans-serif;transition:all .2s;flex-shrink:0}
+.step.on{color:var(--white);background:var(--surface2);box-shadow:0 1px 8px rgba(0,0,0,.3)}
+.step.on .step-num{background:var(--amber);color:var(--ink)}
+.step-div{width:1px;height:24px;background:var(--line2);flex-shrink:0}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--line2);border-radius:var(--r14);padding:20px;margin-bottom:14px}
+.card-a{border-left:3px solid var(--amber)}
+.card:last-child{margin-bottom:0}
+
+/* SECTION */
+.sec-badge{display:inline-block;font-family:'Chakra Petch',sans-serif;font-size:10px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--amber);
+  background:rgba(230,168,23,.1);border:1px solid rgba(230,168,23,.25);
+  border-radius:4px;padding:3px 8px;margin-bottom:12px}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
+
+/* FIELDS */
+.f{display:flex;flex-direction:column;gap:5px}
+.f label{font-size:11px;font-weight:600;color:var(--white3);letter-spacing:.04em;text-transform:uppercase}
+.f input,.f select,.f textarea{
+  padding:0 12px;height:36px;background:var(--ink2);border:1px solid var(--steel);
+  border-radius:var(--r6);font-size:13px;color:var(--white);outline:none;
+  font-family:'Sarabun',sans-serif;transition:border-color .15s,box-shadow .15s}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(230,168,23,.1)}
+.f input::placeholder{color:var(--steel2)}
+.f textarea{height:auto;min-height:64px;padding:10px 12px;resize:vertical;line-height:1.6}
+.f input[type=color]{padding:3px 5px;cursor:pointer}
+
+/* CUSTOM DROPDOWN */
+.cd-wrap{position:relative}
+.cd-btn{width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 12px;height:36px;
+  background:var(--ink2);border:1px solid var(--steel);border-radius:var(--r6);cursor:pointer;
+  font-size:13px;color:var(--white);user-select:none;font-family:'Sarabun',sans-serif;transition:all .15s}
+.cd-btn:hover{border-color:var(--steel2)}
+.cd-btn.open{border-color:var(--amber);box-shadow:0 0 0 3px rgba(230,168,23,.1)}
+.cd-arrow{font-size:9px;color:var(--white3);transition:transform .15s}
+.cd-btn.open .cd-arrow{transform:rotate(180deg)}
+.cd-drop{position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--surface2);
+  border:1px solid var(--steel);border-radius:var(--r10);z-index:400;
+  box-shadow:0 8px 32px rgba(0,0,0,.6);display:none;max-height:200px;overflow-y:auto}
+.cd-drop.open{display:block}
+.cd-item{padding:8px 12px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .1s}
+.cd-item:hover{background:var(--steel)}
+.cd-item.sel{color:var(--amber);font-weight:600}
+.cd-item .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cd-del{font-size:11px;color:var(--steel2);padding:2px 5px;border-radius:4px;cursor:pointer;flex-shrink:0}
+.cd-del:hover{color:var(--red);background:rgba(248,81,73,.1)}
+.cd-add{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line2)}
+.cd-add input{flex:1;font-size:12px;padding:5px 9px;background:var(--ink2);border:1px solid var(--steel);border-radius:var(--r6);outline:none;color:var(--white);font-family:'Sarabun',sans-serif}
+.cd-add input:focus{border-color:var(--amber)}
+.cd-add button{padding:5px 11px;font-size:12px;font-weight:600;background:rgba(230,168,23,.15);color:var(--amber);border:1px solid rgba(230,168,23,.3);border-radius:var(--r6);cursor:pointer;white-space:nowrap;transition:all .15s}
+.cd-add button:hover{background:rgba(230,168,23,.25)}
+
+/* SLOT TABS */
+.slot-tabs{display:flex;gap:6px;margin-bottom:12px}
+.stab{flex:1;padding:8px;font-size:12px;font-weight:600;border:1px solid var(--steel);border-radius:var(--r6);
+  background:var(--ink2);color:var(--white3);cursor:pointer;text-align:center;transition:all .15s;font-family:'Sarabun',sans-serif}
+.stab.on{background:rgba(230,168,23,.12);color:var(--amber2);border-color:rgba(230,168,23,.4)}
+
+/* 3D LAYOUT */
+.dim-layout{display:grid;grid-template-columns:290px 1fr;gap:16px;align-items:start}
+.dim-scroll{max-height:520px;overflow-y:auto;padding-right:4px}
+.viewport{background:var(--ink);border:1px solid var(--line2);border-radius:var(--r14);
+  display:flex;flex-direction:column;overflow:hidden;min-height:460px}
+.vp-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line2)}
+.vp-dots{display:flex;gap:5px}
+.vp-dots span{width:10px;height:10px;border-radius:50%;display:block}
+.vp-label{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--white3);letter-spacing:.06em}
+#c{flex:1;width:100%;display:block;cursor:grab}
+#c:active{cursor:grabbing}
+.vp-hint{font-size:10px;color:var(--steel2);text-align:center;padding:6px;font-family:'IBM Plex Mono',monospace}
+.vp-wrap{position:relative}
+.vp-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--ink);border-radius:var(--r14);z-index:10}
+.spin{width:28px;height:28px;border:2px solid var(--steel);border-top-color:var(--amber);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.btn-build{width:100%;background:rgba(230,168,23,.12);color:var(--amber2);
+  border:1px solid rgba(230,168,23,.35);border-radius:var(--r6);padding:10px;font-size:13px;
+  font-weight:700;cursor:pointer;margin-top:10px;display:flex;align-items:center;
+  justify-content:center;gap:7px;transition:all .2s;font-family:'Sarabun',sans-serif}
+.btn-build:hover{background:rgba(230,168,23,.2)}
+
+/* BUTTONS */
+.btn{padding:10px 20px;font-size:13px;font-weight:600;border:none;border-radius:var(--r10);cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;transition:all .15s;
+  font-family:'Sarabun',sans-serif;letter-spacing:.02em}
+.btn-amber{background:var(--amber);color:var(--ink);font-weight:700}
+.btn-amber:hover{background:var(--amber2)}
+.btn-ghost{background:var(--surface2);color:var(--white2);border:1px solid var(--steel)}
+.btn-ghost:hover{border-color:var(--steel2)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-row{display:flex;gap:10px;margin-top:20px}
+
+/* SUMMARY */
+.sum-box{background:var(--ink2);border:1px solid var(--line2);border-radius:var(--r10);overflow:hidden;margin-bottom:16px}
+.sum-row{display:flex;border-bottom:1px solid var(--line2);padding:9px 14px;gap:16px}
+.sum-row:last-child{border:none}
+.sum-key{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--white3);min-width:160px;flex-shrink:0;font-family:'IBM Plex Mono',monospace}
+.sum-val{font-size:13px;color:var(--white);font-weight:500}
+
+/* GAS BOX */
+.gas-box{background:rgba(47,129,247,.07);border:1px solid rgba(47,129,247,.25);border-radius:var(--r10);padding:14px 16px;margin-bottom:16px}
+.gas-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue2);margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.gas-label::before{content:'';width:6px;height:6px;background:var(--green);border-radius:50%;box-shadow:0 0 6px var(--green);flex-shrink:0}
+.gas-url{font-size:10px;color:var(--steel3);font-family:'IBM Plex Mono',monospace;word-break:break-all;line-height:1.5}
+
+/* IMAGE */
+.img-zone{width:100%;height:90px;border:1.5px dashed var(--steel);border-radius:var(--r10);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  cursor:pointer;color:var(--white3);font-size:12px;overflow:hidden;transition:all .2s;background:var(--ink2)}
+.img-zone:hover{border-color:var(--amber)}
+.img-zone img{width:100%;height:100%;object-fit:cover}
+
+/* STATUS / TOAST */
+.status{margin-top:12px;text-align:center;font-size:13px;font-weight:500;min-height:20px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(8px);
+  background:var(--surface2);color:var(--white);padding:10px 20px 10px 14px;
+  border-radius:999px;font-size:13px;font-weight:500;opacity:0;transition:all .25s;
+  pointer-events:none;z-index:9999;border:1px solid var(--steel);
+  display:flex;align-items:center;gap:8px;white-space:nowrap;box-shadow:0 8px 32px rgba(0,0,0,.6)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast-dot{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 6px var(--green);flex-shrink:0}
+
+.page{display:none}.page.on{display:block;animation:fi .2s ease}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.hidden{display:none!important}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:var(--steel);border-radius:4px}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- HEADER -->
+  <div class="hdr">
+    <div class="hdr-brand">
+      <div class="hdr-cog">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      </div>
+      <div>
+        <div class="hdr-title">บันทึกงาน Coupler</div>
+        <div class="hdr-sub">VALVE BRACKET · SERVICE REQUEST SYSTEM</div>
+      </div>
+    </div>
+    <div class="hdr-year">2026</div>
+  </div>
+
+  <!-- STEPS -->
+  <div class="steps">
+    <button class="step on" onclick="goTab('info')"><div class="step-num">1</div>ข้อมูล SR</button>
+    <div class="step-div"></div>
+    <button class="step" onclick="goTab('dim')"><div class="step-num">2</div>ขนาด 3D</button>
+    <div class="step-div"></div>
+    <button class="step" onclick="goTab('send')"><div class="step-num">3</div>บันทึก / ส่ง</button>
+  </div>
+
+  <!-- PAGE 1 -->
+  <div class="page on" id="page-info">
+    <div class="card card-a">
+      <div class="sec-badge">ข้อมูลงาน</div>
+      <div class="g2" style="margin-bottom:12px">
+        <div class="f"><label>เลข Service Request</label><input type="text" id="srNo" placeholder="SR-2026-0001"></div>
+        <div class="f"><label>วันที่</label><input type="date" id="srDate"></div>
+      </div>
+      <div class="g2">
+        <div class="f"><label>ชื่อลูกค้า</label><input type="text" id="custName" placeholder="บริษัท / ชื่อ"></div>
+        <div class="f"><label>ช่างประกอบ</label><input type="text" id="techName" placeholder="ชื่อช่าง"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-badge">ประเภทอุปกรณ์</div>
+      <div style="font-size:11px;color:var(--white3);margin:-6px 0 10px">เลือกจากรายการ หรือพิมพ์เพิ่มเองได้</div>
+      <div class="g3">
+        <div class="f"><label>วาล์วประเภท</label>
+          <div class="cd-wrap" id="w-valve"><div class="cd-btn" onclick="tDD('valve')"><span id="v-valve">-- เลือก --</span><span class="cd-arrow">▼</span></div><div class="cd-drop" id="d-valve"><div id="l-valve"></div><div class="cd-add"><input type="text" id="i-valve" placeholder="เพิ่มใหม่..." onkeydown="if(event.key==='Enter')aOpt('valve')"><button onclick="aOpt('valve')">+ เพิ่ม</button></div></div></div>
+        </div>
+        <div class="f"><label>หัวขับประเภท</label>
+          <div class="cd-wrap" id="w-actuator"><div class="cd-btn" onclick="tDD('actuator')"><span id="v-actuator">-- เลือก --</span><span class="cd-arrow">▼</span></div><div class="cd-drop" id="d-actuator"><div id="l-actuator"></div><div class="cd-add"><input type="text" id="i-actuator" placeholder="เพิ่มใหม่..." onkeydown="if(event.key==='Enter')aOpt('actuator')"><button onclick="aOpt('actuator')">+ เพิ่ม</button></div></div></div>
+        </div>
+        <div class="f"><label>Bracket ประเภท</label>
+          <div class="cd-wrap" id="w-bracket"><div class="cd-btn" onclick="tDD('bracket')"><span id="v-bracket">-- เลือก --</span><span class="cd-arrow">▼</span></div><div class="cd-drop" id="d-bracket"><div id="l-bracket"></div><div class="cd-add"><input type="text" id="i-bracket" placeholder="เพิ่มใหม่..." onkeydown="if(event.key==='Enter')aOpt('bracket')"><button onclick="aOpt('bracket')">+ เพิ่ม</button></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g2">
+      <div class="card" style="margin-bottom:0">
+        <div class="sec-badge">หมายเหตุ</div>
+        <div class="f"><textarea id="srNote" placeholder="รายละเอียดเพิ่มเติม..."></textarea></div>
+      </div>
+      <div class="card" style="margin-bottom:0">
+        <div class="sec-badge">รูปภาพประกอบ</div>
+        <div class="img-zone" onclick="document.getElementById('imgFile').click()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span id="imgLabel">คลิกเพื่ออัปโหลดรูป</span>
+          <img id="imgThumb" style="display:none">
+        </div>
+        <input type="file" id="imgFile" accept="image/*" style="display:none" onchange="prevImg(this)">
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-amber" style="flex:1;justify-content:center" onclick="goTab('dim')">
+        ถัดไป — ขนาด 3D
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page" id="page-dim">
+    <div class="dim-layout">
+      <div class="dim-scroll">
+        <div class="card card-a">
+          <div class="sec-badge">ตัวกระบอก</div>
+          <div class="g2" style="margin-bottom:10px">
+            <div class="f"><label>เส้นผ่านศูนย์กลาง (มม.)</label><input type="number" id="cDiam" value="100" min="1"></div>
+            <div class="f"><label>ความสูง (มม.)</label><input type="number" id="cH" value="120" min="1"></div>
+          </div>
+          <div class="f"><label>สี</label><input type="color" id="cColor" value="#2f81f7" style="height:36px;padding:3px 5px"></div>
+        </div>
+
+        <div class="card">
+          <div class="sec-badge">ช่องบน (โผล่ขึ้น)</div>
+          <div class="g3">
+            <div class="f"><label>กว้าง (มม.)</label><input type="number" id="tW" value="50" min="1"></div>
+            <div class="f"><label>ยาว (มม.)</label><input type="number" id="tL" value="30" min="1"></div>
+            <div class="f"><label>สูง (มม.)</label><input type="number" id="tH" value="40" min="1"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sec-badge">ช่องใต้ฐาน (เว้าเข้า)</div>
+          <div class="slot-tabs">
+            <div class="stab on" id="sRect" onclick="swSlot('rect')">สี่เหลี่ยม</div>
+            <div class="stab" id="sCirc" onclick="swSlot('circ')">วงกลม</div>
+            <div class="stab" id="sDbl" onclick="swSlot('dbl')">ดับเบิ้ลดี</div>
+          </div>
+          <div id="slotRect">
+            <div class="g3">
+              <div class="f"><label>กว้าง (มม.)</label><input type="number" id="bW" value="40" min="1"></div>
+              <div class="f"><label>ยาว (มม.)</label><input type="number" id="bL" value="40" min="1"></div>
+              <div class="f"><label>ลึก (มม.)</label><input type="number" id="bH" value="30" min="1"></div>
+            </div>
+          </div>
+          <div id="slotCirc" class="hidden">
+            <div class="g3">
+              <div class="f"><label>เส้นผ่าน (มม.)</label><input type="number" id="cBDiam" value="40" min="1"></div>
+              <div class="f"><label>ความยาว (มม.)</label><input type="number" id="cBLen" value="20" min="1"></div>
+              <div class="f"><label>ลึกเข้า (มม.)</label><input type="number" id="cBDepth" value="30" min="1"></div>
+            </div>
+          </div>
+          <div id="slotDbl" class="hidden">
+            <div class="g4">
+              <div class="f"><label>เส้นผ่าน (มม.)</label><input type="number" id="dDiam" value="40" min="1"></div>
+              <div class="f"><label>ความยาว (มม.)</label><input type="number" id="dLen" value="20" min="1"></div>
+              <div class="f"><label>ลึกเข้า (มม.)</label><input type="number" id="dDepth" value="30" min="1"></div>
+              <div class="f"><label>ตัดแบน (มม.)</label><input type="number" id="dFlat" value="5" min="1"></div>
+            </div>
+          </div>
+          <button class="btn-build" onclick="buildShape()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            สร้างโมเดล 3D
+          </button>
+        </div>
+      </div>
+
+      <div class="vp-wrap">
+        <div class="viewport">
+          <div class="vp-bar">
+            <div class="vp-dots">
+              <span style="background:#ff5f57"></span>
+              <span style="background:#febc2e"></span>
+              <span style="background:#28c840"></span>
+            </div>
+            <div class="vp-label">3D PREVIEW</div>
+          </div>
+          <canvas id="c"></canvas>
+          <div class="vp-hint">drag = rotate &nbsp;|&nbsp; scroll = zoom</div>
+        </div>
+        <div class="vp-loading" id="vpLoading">
+          <div class="spin"></div>
+          <span style="font-size:12px;color:var(--white3);font-family:'IBM Plex Mono',monospace">โหลด Three.js...</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="goTab('info')">← กลับ</button>
+      <button class="btn btn-amber" style="flex:1;justify-content:center" onclick="goTab('send')">ถัดไป — บันทึก →</button>
+    </div>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div class="page" id="page-send">
+    <div class="g2" style="gap:16px;align-items:start">
+      <div>
+        <div class="sec-badge" style="margin-bottom:10px">สรุปข้อมูล</div>
+        <div class="sum-box" id="summary"></div>
+      </div>
+      <div>
+        <div class="card card-a">
+          <div class="sec-badge">Google Sheet</div>
+          <div class="gas-box">
+            <div class="gas-label">เชื่อมต่ออัตโนมัติ — พร้อมส่ง</div>
+            <div class="gas-url">https://script.google.com/macros/s/AKfycbzPzzbeao5fDE4okkLqFIrLmYL932P5J1cY022_3A3eKm3ZAYfdPJeVpnJWtjmCxfCM/exec</div>
+          </div>
+          <button class="btn btn-amber" style="width:100%;justify-content:center;font-size:14px;padding:12px" id="submitBtn" onclick="submitData()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            บันทึกไป Google Sheet
+          </button>
+          <div class="status" id="statusMsg"></div>
+        </div>
+
+        <div class="card">
+          <div class="sec-badge">ข้อมูลที่บันทึก</div>
+          <div style="font-size:11px;color:var(--white3);line-height:2.2;font-family:'IBM Plex Mono',monospace">
+            SR No. · Date · Customer · Technician<br>
+            Valve · Actuator · Bracket Type<br>
+            Cylinder · Top Slot · Bottom Slot<br>
+            Notes · Image (base64)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="goTab('dim')">← กลับ</button>
+      <button class="btn btn-ghost" onclick="resetForm()" style="margin-left:auto">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+        กรอกใหม่
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"><div class="toast-dot"></div><span id="toastMsg"></span></div>
+
+<!-- Three.js loader with proper callback -->
+<script>
+window._THREE_READY=false;
+window._THREE_CBS=[];
+window._onTHREE=function(fn){
+  if(window._THREE_READY)fn();
+  else window._THREE_CBS.push(fn);
+};
+(function(){
+  var urls=[
+    'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
+    'https://unpkg.com/three@0.128.0/build/three.min.js',
+    'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js'
+  ];
+  var i=0;
+  function load(){
+    if(i>=urls.length){
+      var el=document.getElementById('vpLoading');
+      if(el)el.innerHTML='<span style="font-size:12px;color:#f85149;font-family:monospace;text-align:center;padding:10px">ไม่สามารถโหลด Three.js ได้<br>กรุณาเชื่อมต่ออินเตอร์เน็ต</span>';
+      return;
+    }
+    var s=document.createElement('script');s.src=urls[i++];
+    s.onload=function(){
+      window._THREE_READY=true;
+      window._THREE_CBS.forEach(function(f){try{f();}catch(e){}});
+      window._THREE_CBS=[];
+    };
+    s.onerror=load;
+    document.head.appendChild(s);
+  }
+  load();
+})();
+</script>
+
+<script>
+const GAS='https://script.google.com/macros/s/AKfycbzPzzbeao5fDE4okkLqFIrLmYL932P5J1cY022_3A3eKm3ZAYfdPJeVpnJWtjmCxfCM/exec';
+
+/* DROPDOWNS */
+const DD={
+  valve:{opts:['Ball Valve','Butterfly Valve','Gate Valve','Globe Valve','Plug Valve','Check Valve'],sel:''},
+  actuator:{opts:['Pneumatic Rotary','Pneumatic Linear','Electric Rotary','Electric Linear','Hydraulic','Manual'],sel:''},
+  bracket:{opts:['ISO 5211 F03','ISO 5211 F05','ISO 5211 F07','ISO 5211 F10','ISO 5211 F12','Custom'],sel:''},
+};
+function rDD(k){
+  document.getElementById('l-'+k).innerHTML=DD[k].opts.map((o,i)=>`
+    <div class="cd-item${DD[k].sel===o?' sel':''}" onclick="sOpt('${k}','${o.replace(/'/g,"\\'")}')">
+      <span class="nm">${o}</span>
+      <span class="cd-del" onclick="event.stopPropagation();dOpt('${k}',${i})">✕</span>
+    </div>`).join('');
+}
+function tDD(k){
+  const dr=document.getElementById('d-'+k),bt=document.querySelector('#w-'+k+' .cd-btn');
+  const was=dr.classList.contains('open');
+  cDD();
+  if(!was){dr.classList.add('open');bt.classList.add('open');rDD(k);}
+}
+function cDD(){
+  document.querySelectorAll('.cd-drop').forEach(d=>d.classList.remove('open'));
+  document.querySelectorAll('.cd-btn').forEach(b=>b.classList.remove('open'));
+}
+function sOpt(k,v){DD[k].sel=v;document.getElementById('v-'+k).textContent=v;cDD();}
+function aOpt(k){
+  const inp=document.getElementById('i-'+k),v=inp.value.trim();
+  if(!v)return;
+  if(!DD[k].opts.includes(v))DD[k].opts.push(v);
+  sOpt(k,v);inp.value='';rDD(k);toast('เพิ่ม "'+v+'" แล้ว');
+}
+function dOpt(k,i){
+  const r=DD[k].opts.splice(i,1)[0];
+  if(DD[k].sel===r){DD[k].sel='';document.getElementById('v-'+k).textContent='-- เลือก --';}
+  rDD(k);
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.cd-wrap'))cDD();});
+
+/* TABS */
+function goTab(t){
+  document.querySelectorAll('.page').forEach(p=>p.className='page');
+  document.querySelectorAll('.step').forEach(b=>b.className='step');
+  document.getElementById('page-'+t).className='page on';
+  const idx={info:0,dim:1,send:2}[t];
+  document.querySelectorAll('.step')[idx].className='step on';
+  if(t==='dim'){
+    // รอ THREE พร้อมก่อนเสมอ — ถ้าพร้อมแล้วจะเรียกทันที
+    _onTHREE(()=>{ if(!threeReady) initThree(); });
+  }
+  if(t==='send') buildSummary();
+}
+
+/* SLOT */
+let slotMode='rect';
+function swSlot(m){
+  slotMode=m;
+  ['rect','circ','dbl'].forEach(x=>{
+    const c=x[0].toUpperCase()+x.slice(1);
+    document.getElementById('s'+c).className='stab'+(m===x?' on':'');
+    document.getElementById('slot'+c).className=m===x?'':'hidden';
+  });
+}
+
+/* IMAGE */
+function prevImg(inp){
+  if(!inp.files[0])return;
+  const r=new FileReader();
+  r.onload=e=>{
+    document.getElementById('imgThumb').src=e.target.result;
+    document.getElementById('imgThumb').style.display='block';
+    document.getElementById('imgLabel').style.display='none';
+  };
+  r.readAsDataURL(inp.files[0]);
+}
+
+/* THREE.JS */
+let scene,camera,renderer,grp,threeReady=false;
+let rX=0.35,rY=0.5,camD=28,drag=false,pv={x:0,y:0};
+
+function initThree(){
+  if(threeReady||typeof THREE==='undefined')return;
+  threeReady=true;
+
+  const vp=document.querySelector('.viewport');
+  const cv=document.getElementById('c');
+  const W=vp.clientWidth||420;
+  const H=Math.max(vp.clientHeight-60,360);
+
+  scene=new THREE.Scene();
+  camera=new THREE.PerspectiveCamera(42,W/H,0.1,300);
+  renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  renderer.setSize(W,H);
+  renderer.setClearColor(0x0d1117,1);
+
+  scene.add(new THREE.AmbientLight(0xffffff,0.45));
+  const dl=new THREE.DirectionalLight(0xffffff,0.9);dl.position.set(12,20,10);scene.add(dl);
+  const dl2=new THREE.DirectionalLight(0x58a6ff,0.3);dl2.position.set(-10,5,-10);scene.add(dl2);
+  const dl3=new THREE.DirectionalLight(0xe6a817,0.15);dl3.position.set(0,-10,0);scene.add(dl3);
+
+  const grid=new THREE.GridHelper(50,24,0x21262d,0x21262d);
+  grid.material.opacity=0.8;grid.material.transparent=true;scene.add(grid);
+
+  cv.addEventListener('mousedown',e=>{drag=true;pv={x:e.clientX,y:e.clientY}});
+  window.addEventListener('mouseup',()=>drag=false);
+  window.addEventListener('mousemove',e=>{
+    if(!drag)return;
+    rY+=(e.clientX-pv.x)*0.012;rX+=(e.clientY-pv.y)*0.012;
+    rX=Math.max(-1.3,Math.min(1.3,rX));pv={x:e.clientX,y:e.clientY};
+  });
+  cv.addEventListener('wheel',e=>{
+    camD=Math.max(8,Math.min(70,camD+e.deltaY*0.05));e.preventDefault();
+  },{passive:false});
+
+  // ซ่อน loading overlay
+  const ld=document.getElementById('vpLoading');
+  if(ld)ld.style.display='none';
+
+  buildShape();
+  animLoop();
+}
+
+function animLoop(){
+  requestAnimationFrame(animLoop);
+  if(!renderer)return;
+  camera.position.x=camD*Math.sin(rY)*Math.cos(rX);
+  camera.position.y=camD*Math.sin(rX)+5;
+  camera.position.z=camD*Math.cos(rY)*Math.cos(rX);
+  camera.lookAt(0,5,0);
+  renderer.render(scene,camera);
+}
+
+function mx(id){return parseFloat(document.getElementById(id)?.value||0)*0.065;}
+function gv(id){return document.getElementById(id)?.value||'';}
+
+function buildShape(){
+  if(!scene||typeof THREE==='undefined')return;
+  if(grp){scene.remove(grp);grp.traverse(o=>{if(o.isMesh){o.geometry.dispose();if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}});}
+  grp=new THREE.Group();
+
+  const cDiam=mx('cDiam'),cH=mx('cH'),tW=mx('tW'),tL=mx('tL'),tH=mx('tH');
+  const col=new THREE.Color(document.getElementById('cColor').value);
+  const mM=new THREE.MeshLambertMaterial({color:col});
+  const mT=new THREE.MeshLambertMaterial({color:col.clone().multiplyScalar(0.72)});
+  const mS=new THREE.MeshLambertMaterial({color:new THREE.Color(0x080d14)});
+  const mR=new THREE.MeshLambertMaterial({color:col.clone().multiplyScalar(0.48)});
+  const cR=cDiam/2;
+
+  const cyl=new THREE.Mesh(new THREE.CylinderGeometry(cR,cR,cH,64),mM);cyl.position.y=cH/2;grp.add(cyl);
+  const top=new THREE.Mesh(new THREE.BoxGeometry(tW,tH,tL),mT);top.position.y=cH+tH/2;grp.add(top);
+
+  if(slotMode==='rect'){
+    const bW=mx('bW'),bL=mx('bL'),bH=mx('bH');
+    const rim=new THREE.Mesh(new THREE.BoxGeometry(bW+.2,bH+.12,bL+.2),mR);rim.position.y=bH/2;grp.add(rim);
+    const slot=new THREE.Mesh(new THREE.BoxGeometry(bW,bH,bL),mS);slot.position.y=bH/2;grp.add(slot);
+  } else if(slotMode==='circ'){
+    const bR2=mx('cBDiam')/2,bLen=mx('cBLen'),bDp=mx('cBDepth');
+    const rimV=new THREE.Mesh(new THREE.CylinderGeometry(bR2+.12,bR2+.12,bDp+.1,48),mR);rimV.position.y=bDp/2;grp.add(rimV);
+    const hV=new THREE.Mesh(new THREE.CylinderGeometry(bR2,bR2,bDp,48),mS);hV.position.y=bDp/2;grp.add(hV);
+    if(bLen>.01){
+      const rH=new THREE.Mesh(new THREE.CylinderGeometry(bR2+.1,bR2+.1,bLen,48),mR);rH.rotation.x=Math.PI/2;rH.position.y=bDp/2;grp.add(rH);
+      const hH=new THREE.Mesh(new THREE.CylinderGeometry(bR2,bR2,bLen,48),mS);hH.rotation.x=Math.PI/2;hH.position.y=bDp/2;grp.add(hH);
+    }
+  } else {
+    const dR=mx('dDiam')/2,dLen=mx('dLen'),dDp=mx('dDepth');
+    const rimV=new THREE.Mesh(new THREE.CylinderGeometry(dR+.12,dR+.12,dDp+.1,48),mR);rimV.position.y=dDp/2;grp.add(rimV);
+    const hV=new THREE.Mesh(new THREE.CylinderGeometry(dR,dR,dDp,48),mS);hV.position.y=dDp/2;grp.add(hV);
+    if(dLen>.01){
+      const rH=new THREE.Mesh(new THREE.CylinderGeometry(dR+.1,dR+.1,dLen,48),mR);rH.rotation.x=Math.PI/2;rH.position.y=dDp/2;grp.add(rH);
+      const hH=new THREE.Mesh(new THREE.CylinderGeometry(dR,dR,dLen,48),mS);hH.rotation.x=Math.PI/2;hH.position.y=dDp/2;grp.add(hH);
+    }
+  }
+  scene.add(grp);
+}
+
+/* SUMMARY */
+function slotDesc(){
+  if(slotMode==='rect')return`สี่เหลี่ยม ${gv('bW')}×${gv('bL')}×${gv('bH')} มม.`;
+  if(slotMode==='circ')return`วงกลม Ø${gv('cBDiam')} ยาว${gv('cBLen')} ลึก${gv('cBDepth')} มม.`;
+  return`ดับเบิ้ลดี Ø${gv('dDiam')} ยาว${gv('dLen')} ลึก${gv('dDepth')} ตัด${gv('dFlat')} มม.`;
+}
+function buildSummary(){
+  const rows=[
+    ['SR No.',gv('srNo')||'—'],['Date',gv('srDate')||'—'],
+    ['Customer',gv('custName')||'—'],['Technician',gv('techName')||'—'],
+    ['Valve Type',DD.valve.sel||'—'],['Actuator',DD.actuator.sel||'—'],
+    ['Bracket',DD.bracket.sel||'—'],
+    ['Cylinder Ø×H',`${gv('cDiam')}×${gv('cH')} mm`],
+    ['Top W×L×H',`${gv('tW')}×${gv('tL')}×${gv('tH')} mm`],
+    ['Bottom Slot',slotDesc()],
+    ['Notes',gv('srNote')||'—'],
+  ];
+  document.getElementById('summary').innerHTML=rows.map(r=>`
+    <div class="sum-row"><span class="sum-key">${r[0]}</span><span class="sum-val">${r[1]}</span></div>`).join('');
+}
+
+/* TOAST */
+function toast(msg){
+  document.getElementById('toastMsg').textContent=msg;
+  const t=document.getElementById('toast');t.className='toast show';
+  setTimeout(()=>t.className='toast',2800);
+}
+
+/* SUBMIT */
+async function submitData(){
+  const btn=document.getElementById('submitBtn'),st=document.getElementById('statusMsg');
+  btn.disabled=true;
+  btn.innerHTML='<div class="spin" style="width:14px;height:14px"></div> กำลังบันทึก...';
+  st.textContent='';
+
+  const payload={
+    srNo:gv('srNo'),date:gv('srDate'),customer:gv('custName'),technician:gv('techName'),
+    valveType:DD.valve.sel,actuatorType:DD.actuator.sel,bracketType:DD.bracket.sel,
+    note:gv('srNote'),
+    cylDiam:gv('cDiam'),cylH:gv('cH'),
+    topW:gv('tW'),topL:gv('tL'),topH:gv('tH'),
+    slotMode,slotDesc:slotDesc(),
+    slotW:gv('bW'),slotL:gv('bL'),slotH:gv('bH'),
+    circDiam:gv('cBDiam'),circLen:gv('cBLen'),circDepth:gv('cBDepth'),
+    dblDiam:gv('dDiam'),dblLen:gv('dLen'),dblDepth:gv('dDepth'),dblFlat:gv('dFlat'),
+  };
+
+  const resetBtn=()=>{
+    btn.disabled=false;
+    btn.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> บันทึกไป Google Sheet';
+  };
+
+  const send=async()=>{
+    try{
+      await fetch(GAS,{method:'POST',body:JSON.stringify(payload),mode:'no-cors'});
+      st.innerHTML='<span style="color:var(--green);font-weight:600">✓ บันทึกสำเร็จ — ส่งไป Google Sheet แล้ว</span>';
+      toast('บันทึกสำเร็จ');
+    }catch(e){
+      st.innerHTML=`<span style="color:var(--red)">✗ เกิดข้อผิดพลาด: ${e.message}</span>`;
+    }
+    resetBtn();
+  };
+
+  const imgFile=document.getElementById('imgFile').files[0];
+  if(imgFile){
+    const r=new FileReader();
+    r.onload=async e=>{payload.imageBase64=e.target.result;await send();};
+    r.readAsDataURL(imgFile);
+  } else {
+    await send();
+  }
+}
+
+function resetForm(){
+  document.querySelectorAll('input[type=text],input[type=number],textarea').forEach(i=>i.value='');
+  document.getElementById('srDate').value=new Date().toISOString().split('T')[0];
+  ['valve','actuator','bracket'].forEach(k=>{DD[k].sel='';document.getElementById('v-'+k).textContent='-- เลือก --';});
+  document.getElementById('imgThumb').style.display='none';
+  document.getElementById('imgLabel').style.display='';
+  document.getElementById('statusMsg').textContent='';
+  goTab('info');
+  toast('รีเซ็ตแล้ว — พร้อมกรอกใหม่');
+}
+
+/* INIT */
+document.getElementById('srDate').value=new Date().toISOString().split('T')[0];
+['valve','actuator','bracket'].forEach(k=>rDD(k));
+</script>
+</body>
+</html>
