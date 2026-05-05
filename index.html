@@ -352,7 +352,7 @@ body{min-height:100vh;background:var(--bg);font-family:'Sarabun',sans-serif;colo
           <div class="sec-badge">Google Sheet</div>
           <div class="gas-box">
             <div class="gas-label">เชื่อมต่ออัตโนมัติ — พร้อมส่ง</div>
-            <div class="gas-url">https://script.google.com/macros/s/AKfycbzPzzbeao5fDE4okkLqFIrLmYL932P5J1cY022_3A3eKm3ZAYfdPJeVpnJWtjmCxfCM/exec</div>
+            <div class="gas-url">https://script.google.com/macros/s/AKfycbzroA0SNEcGzrSrc1mXneo854JEHSqUtfCRyacnaAm0p85xK7oP2TTtKcs8XRhlzEPH/exec</div>
           </div>
           <button class="btn btn-amber" style="width:100%;justify-content:center;font-size:14px;padding:12px" id="submitBtn" onclick="submitData()">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
@@ -421,7 +421,7 @@ window._onTHREE=function(fn){
 </script>
 
 <script>
-const GAS='https://script.google.com/macros/s/AKfycbzPzzbeao5fDE4okkLqFIrLmYL932P5J1cY022_3A3eKm3ZAYfdPJeVpnJWtjmCxfCM/exec';
+const GAS='https://script.google.com/macros/s/AKfycbzroA0SNEcGzrSrc1mXneo854JEHSqUtfCRyacnaAm0p85xK7oP2TTtKcs8XRhlzEPH/exec';
 
 /* DROPDOWNS */
 const DD={
@@ -635,7 +635,7 @@ async function submitData(){
     srNo:gv('srNo'),date:gv('srDate'),customer:gv('custName'),technician:gv('techName'),
     valveType:DD.valve.sel,actuatorType:DD.actuator.sel,bracketType:DD.bracket.sel,
     note:gv('srNote'),
-    cylDiam:gv('cDiam'),cylH:gv('cH'),
+    cylDiam:gv('cDiam'),cylH:gv('cH'),cylColor:document.getElementById('cColor').value,
     topW:gv('tW'),topL:gv('tL'),topH:gv('tH'),
     slotMode,slotDesc:slotDesc(),
     slotW:gv('bW'),slotL:gv('bL'),slotH:gv('bH'),
@@ -648,9 +648,13 @@ async function submitData(){
     btn.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> บันทึกไป Google Sheet';
   };
 
-  const send=async()=>{
+  /* ส่งข้อมูลด้วย URLSearchParams — ใช้งานได้กับ GAS + no-cors ทุก env */
+  const send=async(imageBase64)=>{
     try{
-      await fetch(GAS,{method:'POST',body:JSON.stringify(payload),mode:'no-cors'});
+      const params=new URLSearchParams();
+      Object.entries(payload).forEach(([k,v])=>params.append(k,v??''));
+      if(imageBase64) params.append('imageBase64', imageBase64);
+      await fetch(GAS,{method:'POST',body:params,mode:'no-cors'});
       st.innerHTML='<span style="color:var(--green);font-weight:600">✓ บันทึกสำเร็จ — ส่งไป Google Sheet แล้ว</span>';
       toast('บันทึกสำเร็จ');
     }catch(e){
@@ -659,13 +663,29 @@ async function submitData(){
     resetBtn();
   };
 
+  /* ย่อขนาดรูปก่อนส่ง เพื่อไม่ให้ข้อมูลเกิน limit ของ GAS */
+  const compressImage=(file,maxW,maxH,quality)=>new Promise(res=>{
+    const img=new Image(),r=new FileReader();
+    r.onload=e=>{
+      img.onload=()=>{
+        let w=img.width,h=img.height;
+        if(w>maxW){h=Math.round(h*maxW/w);w=maxW;}
+        if(h>maxH){w=Math.round(w*maxH/h);h=maxH;}
+        const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+        cv.getContext('2d').drawImage(img,0,0,w,h);
+        res(cv.toDataURL('image/jpeg',quality));
+      };
+      img.src=e.target.result;
+    };
+    r.readAsDataURL(file);
+  });
+
   const imgFile=document.getElementById('imgFile').files[0];
   if(imgFile){
-    const r=new FileReader();
-    r.onload=async e=>{payload.imageBase64=e.target.result;await send();};
-    r.readAsDataURL(imgFile);
+    const compressed=await compressImage(imgFile,800,800,0.7);
+    await send(compressed);
   } else {
-    await send();
+    await send(null);
   }
 }
 
